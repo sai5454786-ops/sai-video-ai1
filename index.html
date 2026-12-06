@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>SAI Video AI — Movie Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#080b16;--panel:#11182a;--line:#26324a;--muted:#9ba9c4;--blue:#6b8cff;--cyan:#4ee0d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18264a 0,transparent 38%),var(--bg);color:#f4f7ff;font:15px system-ui,Arial,sans-serif}
+header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:850;letter-spacing:1px}.logo span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1050px;margin:30px auto;padding:0 16px}.hero{text-align:center;margin:35px 0}.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,#141d32,#0e1424);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:18px;margin:0 0 16px}
+label{display:block;color:#cbd5eb;font-size:13px;margin:14px 0 7px}textarea,select,input[type=file]{width:100%;background:#090f1e;border:1px solid var(--line);border-radius:11px;padding:12px;color:#fff;font:inherit}textarea{min-height:125px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 16px;font-weight:750;background:linear-gradient(100deg,var(--blue),#8c6bff);color:white;width:100%;margin-top:14px;font-size:15px}
+button.secondary{background:#202c45;border:1px solid #354566}.hint{color:var(--muted);font-size:12px;line-height:1.5}.preview{width:100%;max-height:230px;object-fit:contain;background:#070b14;border:1px dashed #394967;border-radius:12px;margin-top:12px;display:none}
+.notice{margin-top:16px;border:1px solid #66552a;background:#2b2414;color:#f5d998;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+.scene{border:1px solid var(--line);background:#0b1221;border-radius:12px;padding:13px;margin:10px 0}.scene strong{color:var(--cyan)}.scene p{color:#c2cce0;margin:7px 0 0;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 12px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.hero{margin:25px 0}}
+</style>
+</head>
+<body>
+<header><div class="logo">SAI <span>VIDEO AI</span></div><div class="tag">YOUR PERSONAL AI MOVIE STUDIO</div></header>
+<main>
+<section class="hero"><h1>Turn your imagination<br>into a movie.</h1><p>Plan cinematic stories, scene by scene.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>🎬 Create a movie</h2>
+<label for="prompt">Describe your movie idea</label>
+<textarea id="prompt" placeholder="Example: A young warrior discovers a mysterious power in an ancient kingdom..."></textarea>
+<label for="style">Visual style</label>
+<select id="style"><option>Cinematic realistic</option><option>Anime</option><option>Fantasy</option><option>Science fiction</option><option>Cartoon</option></select>
+<label for="count">Number of scenes</label>
+<select id="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+<label for="image">Reference image (optional)</label>
+<input id="image" type="file" accept="image/*">
+<img id="preview" class="preview" alt="Your uploaded reference image">
+<button id="make">Create scene storyboard</button>
+<p class="hint">Connected to Groq AI for screenplay and scene planning. Actual video rendering is a separate future step.</p>
+</section>
+<section class="panel">
+<h2>✨ Your storyboard</h2>
+<div id="output" class="hint">Your generated scenes will appear here.</div>
+<div class="notice"><b>Important:</b> This version generates AI screenplays and scene plans. It does not render video files yet; a separate video-generation model will be needed for that.</div>
+<button class="secondary" id="clear">Clear storyboard</button>
+</section>
+</div>
+</main>
+<footer>SAI VIDEO AI · Built step by step · Free starter edition</footer>
+<script>
+const BACKEND_URL = "https://sai-video-ai-backend.sai5454786.workers.dev/";
+
+const promptBox = document.getElementById("prompt");
+const output = document.getElementById("output");
+const imageInput = document.getElementById("image");
+const preview = document.getElementById("preview");
+const makeButton = document.getElementById("make");
+
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+  if (!file) {
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+    return;
+  }
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+makeButton.addEventListener("click", async () => {
+  const idea = promptBox.value.trim();
+  if (!idea) {
+    alert("Please describe your movie idea first.");
+    return;
+  }
+
+  if (BACKEND_URL === "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE") {
+    output.textContent = "Setup needed: replace BACKEND_URL in this file with your Cloudflare Worker URL, then publish again.";
+    return;
+  }
+
+  const scenes = Number(document.getElementById("count").value);
+  const style = document.getElementById("style").value;
+
+  makeButton.disabled = true;
+  makeButton.textContent = "Creating your screenplay...";
+  output.textContent = "SAI is writing your scenes. Please wait...";
+
+  try {
+    const response = await fetch(BACKEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idea, scenes, style })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "The AI request failed.");
+    }
+
+    output.textContent = data.screenplay || "The AI returned an empty screenplay.";
+    output.style.whiteSpace = "pre-wrap";
+    output.style.lineHeight = "1.6";
+  } catch (error) {
+    output.textContent = "Could not connect to SAI AI: " + error.message +
+      "\n\nCheck your Worker URL and deployment. Your Groq API key should remain saved as a Cloudflare secret.";
+  } finally {
+    makeButton.disabled = false;
+    makeButton.textContent = "Create scene storyboard";
+  }
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  output.textContent = "Your generated scenes will appear here.";
+});
+</script>
+</body>
+</html>
