@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>SAI Video AI — Movie Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#080b16;--panel:#11182a;--line:#26324a;--muted:#9ba9c4;--blue:#6b8cff;--cyan:#4ee0d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18264a 0,transparent 38%),var(--bg);color:#f4f7ff;font:15px system-ui,Arial,sans-serif}
+header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:850;letter-spacing:1px}.logo span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1050px;margin:30px auto;padding:0 16px}.hero{text-align:center;margin:35px 0}.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,#141d32,#0e1424);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:18px;margin:0 0 16px}
+label{display:block;color:#cbd5eb;font-size:13px;margin:14px 0 7px}textarea,select,input[type=file]{width:100%;background:#090f1e;border:1px solid var(--line);border-radius:11px;padding:12px;color:#fff;font:inherit}textarea{min-height:125px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 16px;font-weight:750;background:linear-gradient(100deg,var(--blue),#8c6bff);color:white;width:100%;margin-top:14px;font-size:15px}
+button.secondary{background:#202c45;border:1px solid #354566}.hint{color:var(--muted);font-size:12px;line-height:1.5}.preview{width:100%;max-height:230px;object-fit:contain;background:#070b14;border:1px dashed #394967;border-radius:12px;margin-top:12px;display:none}
+.notice{margin-top:16px;border:1px solid #66552a;background:#2b2414;color:#f5d998;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+.scene{border:1px solid var(--line);background:#0b1221;border-radius:12px;padding:13px;margin:10px 0}.scene strong{color:var(--cyan)}.scene p{color:#c2cce0;margin:7px 0 0;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 12px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.hero{margin:25px 0}}
+</style>
+</head>
+<body>
+<header><div class="logo">SAI <span>VIDEO AI</span></div><div class="tag">YOUR PERSONAL AI MOVIE STUDIO</div></header>
+<main>
+<section class="hero"><h1>Turn your imagination<br>into a movie.</h1><p>Plan cinematic stories, scene by scene.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>🎬 Create a movie</h2>
+<label for="prompt">Describe your movie idea</label>
+<textarea id="prompt" placeholder="Example: A young warrior discovers a mysterious power in an ancient kingdom..."></textarea>
+<label for="style">Visual style</label>
+<select id="style"><option>Cinematic realistic</option><option>Anime</option><option>Fantasy</option><option>Science fiction</option><option>Cartoon</option></select>
+<label for="count">Number of scenes</label>
+<select id="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+<label for="image">Reference image (optional)</label>
+<input id="image" type="file" accept="image/*">
+<img id="preview" class="preview" alt="Your uploaded reference image">
+<button id="make">Create scene storyboard</button>
+<p class="hint">This starter version creates a local storyboard. Real AI video generation will be connected in a later development step.</p>
+</section>
+<section class="panel">
+<h2>✨ Your storyboard</h2>
+<div id="output" class="hint">Your generated scenes will appear here.</div>
+<div class="notice"><b>Prototype mode:</b> No video is generated yet. This page is the first working interface for SAI Video AI. We will connect an actual video model after publishing and testing the website.</div>
+<button class="secondary" id="clear">Clear storyboard</button>
+</section>
+</div>
+</main>
+<footer>SAI VIDEO AI · Built step by step · Free starter edition</footer>
+<script>
+const promptBox=document.getElementById('prompt'), output=document.getElementById('output');
+const imageInput=document.getElementById('image'), preview=document.getElementById('preview');
+imageInput.addEventListener('change',()=>{
+ const file=imageInput.files[0]; if(!file){preview.style.display='none';return;}
+ preview.src=URL.createObjectURL(file);preview.style.display='block';
+});
+document.getElementById('make').addEventListener('click',()=>{
+ const idea=promptBox.value.trim(); if(!idea){alert('Please describe your movie idea first.');return;}
+ const n=Number(document.getElementById('count').value);
+ const style=document.getElementById('style').value;
+ const beats=[
+  ['Opening shot','Introduce the world, atmosphere and main character.'],
+  ['The discovery','The main character discovers a clue, challenge or unexpected opportunity.'],
+  ['Rising conflict','A new danger or obstacle raises the stakes.'],
+  ['Turning point','The character makes a bold decision that changes the story.'],
+  ['Climax','The central conflict reaches its most dramatic moment.'],
+  ['Aftermath','Show the consequences and emotional impact of the climax.'],
+  ['New mystery','Reveal a fresh question that keeps the audience curious.'],
+  ['Final confrontation','Bring the major characters and conflicts together.'],
+  ['Resolution','Give the story a meaningful payoff.'],
+  ['Closing image','End with a memorable cinematic visual.']
+ ];
+ let safeIdea=idea.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ output.innerHTML='<p class="hint">Storyboard concept · '+style+' · '+n+' scenes</p>';
+ for(let i=0;i<n;i++){
+  const beat=beats[i]||['Additional scene','Develop the story while maintaining continuity.'];
+  output.innerHTML+='<article class="scene"><strong>SCENE '+(i+1)+' — '+beat[0]+'</strong><p><b>Story:</b> '+safeIdea+'</p><p><b>Direction:</b> '+beat[1]+' Visual style: '+style+'. Use consistent characters, lighting and cinematic composition.</p></article>';
+ }
+});
+document.getElementById('clear').addEventListener('click',()=>{output.textContent='Your generated scenes will appear here.';});
+</script>
+</body>
+</html>
