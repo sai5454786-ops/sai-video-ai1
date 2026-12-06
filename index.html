@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b16">
-<title>SAI Video AI — Movie Studio</title>
+<title>SAI AI Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#080b16;--panel:#11182a;--line:#26324a;--muted:#9ba9c4;--blue:#6b8cff;--cyan:#4ee0d0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18264a 0,transparent 38%),var(--bg);color:#f4f7ff;font:15px system-ui,Arial,sans-serif}
@@ -22,9 +22,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 12px}
 </style>
 </head>
 <body>
-<header><div class="logo">SAI <span>VIDEO AI</span></div><div class="tag">YOUR PERSONAL AI MOVIE STUDIO</div></header>
+<header><div class="logo">SAI <span>AI STUDIO</span></div><div class="tag">YOUR PERSONAL CREATIVE AI</div></header>
 <main>
-<section class="hero"><h1>Turn your imagination<br>into a movie.</h1><p>Plan cinematic stories, scene by scene.</p></section>
+<section class="hero"><h1>Welcome to SAI AI Studio</h1><p>Create stories, turn text into speech, and bring ideas to life.</p></section>
 <div class="layout">
 <section class="panel">
 <h2>🎬 Create a movie</h2>
@@ -47,8 +47,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 12px}
 <button class="secondary" id="clear">Clear storyboard</button>
 </section>
 </div>
+<section class="panel" style="margin-top:16px">
+<h2>🎙️ Text to Audio</h2>
+<p class="hint">Create Hindi or English speech with Mithi Tiny, a free open-source voice model that runs in your browser. Your text stays on your device.</p>
+<label for="audioText">Text to speak</label>
+<textarea id="audioText" placeholder="अपना हिंदी या English text यहाँ लिखें..."></textarea>
+<button id="sendToVoice">Copy text &amp; open free voice studio</button>
+<p class="hint" id="audioStatus">The voice studio offers Satvik (male) and Charvi (female) voices and lets you download WAV audio. No paid API key is needed.</p>
+</section>
 </main>
-<footer>SAI VIDEO AI · Built step by step · Free starter edition</footer>
+<footer>SAI AI STUDIO · Free starter edition</footer>
 <script>
 const BACKEND_URL = "https://sai-video-ai-backend.sai5454786.workers.dev/";
 
@@ -115,6 +123,23 @@ makeButton.addEventListener("click", async () => {
 
 document.getElementById("clear").addEventListener("click", () => {
   output.textContent = "Your generated scenes will appear here.";
+});
+
+document.getElementById("sendToVoice").addEventListener("click", async () => {
+  const text = document.getElementById("audioText").value.trim();
+  const status = document.getElementById("audioStatus");
+  if (!text) {
+    status.textContent = "Please enter some text first.";
+    return;
+  }
+  // Open synchronously from the tap so mobile browsers do not block the new tab.
+  window.open("https://oomni-mithi-tiny-demo.static.hf.space/index.html", "_blank", "noopener");
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Text copied. In the voice studio, paste it into the text box, choose Hindi or English and a voice, tap Speak, then Download WAV.";
+  } catch (error) {
+    status.textContent = "The voice studio opened. If text was not copied automatically, copy it here and paste it into the studio.";
+  }
 });
 </script>
 </body>
