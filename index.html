@@ -3,136 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b16">
-<title>SAI AI Studio</title>
+<meta name="theme-color" content="#101827">
+<title>SAI Study AI</title>
 <style>
-:root{color-scheme:dark;--bg:#080b16;--panel:#11182a;--line:#26324a;--muted:#9ba9c4;--blue:#6b8cff;--cyan:#4ee0d0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18264a 0,transparent 38%),var(--bg);color:#f4f7ff;font:15px system-ui,Arial,sans-serif}
-header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:850;letter-spacing:1px}.logo span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
-main{max-width:1050px;margin:30px auto;padding:0 16px}.hero{text-align:center;margin:35px 0}.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px}.hero p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,#141d32,#0e1424);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:18px;margin:0 0 16px}
-label{display:block;color:#cbd5eb;font-size:13px;margin:14px 0 7px}textarea,select,input[type=file]{width:100%;background:#090f1e;border:1px solid var(--line);border-radius:11px;padding:12px;color:#fff;font:inherit}textarea{min-height:125px;resize:vertical}
-button{border:0;border-radius:11px;padding:12px 16px;font-weight:750;background:linear-gradient(100deg,var(--blue),#8c6bff);color:white;width:100%;margin-top:14px;font-size:15px}button.secondary{background:#202c45;border:1px solid #354566}button:disabled{opacity:.55}
-.hint{color:var(--muted);font-size:12px;line-height:1.5}.preview{width:100%;max-height:230px;object-fit:contain;background:#070b14;border:1px dashed #394967;border-radius:12px;margin-top:12px;display:none}
-.notice{margin-top:16px;border:1px solid #66552a;background:#2b2414;color:#f5d998;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 12px}.audio-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.audio-actions button{margin-top:10px}.status{margin-top:12px;min-height:22px;color:var(--cyan);font-size:13px;line-height:1.5}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.hero{margin:25px 0}.audio-actions{grid-template-columns:1fr 1fr}}
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9aabc5;--accent:#7c9cff;--line:#2a3a55}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101a2c);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:20px 16px 12px;display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
+.logo{font-size:22px;font-weight:800;letter-spacing:.3px}.logo span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);margin-top:4px}
+main{max-width:900px;margin:auto;padding:12px 16px 100px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+h1{font-size:25px;margin:8px 0}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);line-height:1.5}
+button,.btn{border:0;border-radius:12px;background:var(--accent);color:#071126;font-weight:700;padding:13px 16px;font-size:14px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;background:#0b1526;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:13px;margin:6px 0 12px;font-size:15px}
+textarea{min-height:120px;resize:vertical}label{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220f2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;max-width:190px;background:transparent;color:var(--muted);padding:11px 5px;font-size:12px}.nav button.active{background:var(--panel2);color:var(--text)}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px;flex:1;min-width:130px}
+.small{font-size:12px;color:var(--muted)}.notice{border:1px dashed #526789;border-radius:12px;padding:12px;color:var(--muted);font-size:13px;line-height:1.45}
+#auth{max-width:500px;margin:35px auto;padding:0 16px}.auth-actions{display:grid;gap:12px;margin-top:22px}.auth-actions button{width:100%;padding:16px}
+footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="logo">SAI <span>AI STUDIO</span></div><div class="tag">YOUR PERSONAL CREATIVE AI</div></header>
-<main>
-<section class="hero"><h1>Welcome to SAI AI Studio</h1><p>Create stories, turn text into speech, and bring ideas to life.</p></section>
-<div class="layout">
-<section class="panel">
-<h2>🎬 Create a movie</h2>
-<label for="prompt">Describe your movie idea</label>
-<textarea id="prompt" placeholder="Example: A young warrior discovers a mysterious power in an ancient kingdom..."></textarea>
-<label for="style">Visual style</label>
-<select id="style"><option>Cinematic realistic</option><option>Anime</option><option>Fantasy</option><option>Science fiction</option><option>Cartoon</option></select>
-<label for="count">Number of scenes</label>
-<select id="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
-<label for="image">Reference image (optional)</label>
-<input id="image" type="file" accept="image/*">
-<img id="preview" class="preview" alt="Your uploaded reference image">
-<button id="make">Create scene storyboard</button>
-<p class="hint">Connected to Groq AI for screenplay and scene planning. Actual video rendering is a separate future step.</p>
-</section>
-<section class="panel">
-<h2>✨ Your storyboard</h2>
-<div id="output" class="hint">Your generated scenes will appear here.</div>
-<div class="notice"><b>Important:</b> This version generates AI screenplays and scene plans. It does not render video files yet; a separate video-generation model will be needed for that.</div>
-<button class="secondary" id="clear">Clear storyboard</button>
-</section>
-</div>
-<section class="panel" style="margin-top:16px">
-<h2>🎙️ Text to Audio</h2>
-<p class="hint">Generate speech inside SAI AI Studio using the voice engine available on your Android phone. Your text is handled by your browser's speech service; available voices depend on your phone and browser.</p>
-<label for="audioText">Text to speak</label>
-<textarea id="audioText" placeholder="अपना हिंदी या English text यहाँ लिखें..."></textarea>
-<label for="audioLanguage">Language</label>
-<select id="audioLanguage"><option value="hi-IN">Hindi (India)</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select>
-<label for="voiceSelect">Available voice</label>
-<select id="voiceSelect"><option value="">Use phone's default voice</option></select>
-<label for="speechRate">Speaking speed</label>
-<select id="speechRate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
-<div class="audio-actions"><button id="speak">▶ Generate &amp; Play</button><button class="secondary" id="pause">Ⅱ Pause / Resume</button></div>
-<button class="secondary" id="stop">■ Stop audio</button>
-<div class="status" id="audioStatus" aria-live="polite">Ready. Choose a language and tap Generate &amp; Play.</div>
-<p class="hint">Note: This built-in method plays speech but does not create a downloadable WAV/MP3 file. Voice choices and Hindi support depend on the speech voices installed on your Android device.</p>
-</section>
-</main>
-<footer>SAI AI STUDIO · Free starter edition</footer>
-<script>
-const BACKEND_URL = "https://sai-video-ai-backend.sai5454786.workers.dev/";
-const promptBox = document.getElementById("prompt");
-const output = document.getElementById("output");
-const imageInput = document.getElementById("image");
-const preview = document.getElementById("preview");
-const makeButton = document.getElementById("make");
-imageInput.addEventListener("change", () => {
-  const file = imageInput.files[0];
-  if (!file) { preview.style.display = "none"; preview.removeAttribute("src"); return; }
-  preview.src = URL.createObjectURL(file); preview.style.display = "block";
-});
-makeButton.addEventListener("click", async () => {
-  const idea = promptBox.value.trim();
-  if (!idea) { alert("Please describe your movie idea first."); return; }
-  if (BACKEND_URL === "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE") { output.textContent = "Setup needed: replace BACKEND_URL in this file with your Cloudflare Worker URL, then publish again."; return; }
-  const scenes = Number(document.getElementById("count").value);
-  const style = document.getElementById("style").value;
-  makeButton.disabled = true; makeButton.textContent = "Creating your screenplay..."; output.textContent = "SAI is writing your scenes. Please wait...";
-  try {
-    const response = await fetch(BACKEND_URL, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idea,scenes,style})});
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "The AI request failed.");
-    output.textContent = data.screenplay || "The AI returned an empty screenplay."; output.style.whiteSpace = "pre-wrap"; output.style.lineHeight = "1.6";
-  } catch (error) { output.textContent = "Could not connect to SAI AI: " + error.message + "\n\nCheck your Worker URL and deployment. Your Groq API key should remain saved as a Cloudflare secret."; }
-  finally { makeButton.disabled = false; makeButton.textContent = "Create scene storyboard"; }
-});
-document.getElementById("clear").addEventListener("click", () => { output.textContent = "Your generated scenes will appear here."; });
+<header><div><div class="logo">SAI <span>Study AI</span></div><div class="tag">Your personal AI-powered study space</div></div><div id="accountLabel" class="small">Not signed in</div></header>
 
-// Built-in browser speech: stays on this page and uses voices exposed by the device.
-const synth = window.speechSynthesis;
-const voiceSelect = document.getElementById("voiceSelect");
-const languageSelect = document.getElementById("audioLanguage");
-const audioStatus = document.getElementById("audioStatus");
-function loadVoices(){
-  if(!synth) return;
-  const chosen = voiceSelect.value;
-  const voices = synth.getVoices();
-  voiceSelect.innerHTML = '<option value="">Use phone\'s default voice</option>';
-  voices.forEach((voice,index)=>{
-    const option=document.createElement("option"); option.value=String(index); option.textContent=voice.name+" ("+voice.lang+")"; voiceSelect.appendChild(option);
-  });
-  if(chosen && [...voiceSelect.options].some(o=>o.value===chosen)) voiceSelect.value=chosen;
+<section id="auth">
+  <div class="panel" id="welcome">
+    <h1>Welcome to SAI Study AI</h1>
+    <p>Study smarter with your notes, books and AI study tools.</p>
+    <div class="auth-actions">
+      <button onclick="showAuth('create')">＋ New Account</button>
+      <button class="secondary" onclick="showAuth('login')">I Have an Account</button>
+    </div>
+    <p class="small">No Gmail, email address or phone number required.</p>
+  </div>
+  <div class="panel hidden" id="createBox">
+    <h2>Create a new account</h2>
+    <label>Choose a username</label><input id="newUser" placeholder="Enter username" autocomplete="username">
+    <label>Create a password</label><input id="newPass" type="password" placeholder="Create password" autocomplete="new-password">
+    <button onclick="demoCreate()">Create account</button>
+    <button class="secondary" onclick="showAuth('welcome')">Back</button>
+    <p class="notice">Account creation will be connected to secure cloud storage in a later setup step. This preview does not create a real cloud account.</p>
+  </div>
+  <div class="panel hidden" id="loginBox">
+    <h2>Access your account</h2>
+    <label>Study ID</label><input id="studyId" placeholder="Example: SAI-1234-ABCD">
+    <label>Password</label><input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password">
+    <button onclick="demoLogin()">Continue</button>
+    <button class="secondary" onclick="showAuth('welcome')">Back</button>
+    <p class="notice">Login will work after we connect the secure account backend.</p>
+  </div>
+</section>
+
+<main id="app" class="hidden">
+  <section id="homePage">
+    <div class="panel">
+      <h1>Ask your study question</h1>
+      <p>Ask a question or upload a question paper. Answers will be connected to your study library and AI service.</p>
+      <label>Search in</label>
+      <select id="scope"><option>Entire library</option><option>Selected subject</option></select>
+      <label>Subject (optional)</label>
+      <select id="subject"><option>Choose subject</option><option>Botany</option><option>Zoology</option><option>Chemistry</option><option>Other</option></select>
+      <label>Your question</label><textarea placeholder="Type your question here..."></textarea>
+      <label>Upload question image or PDF</label><input type="file" accept="image/*,.pdf" multiple>
+      <button disabled>Get AI Answer (backend not connected)</button>
+    </div>
+    <div class="row">
+      <div class="tile"><b>Question paper analysis</b><p class="small">Find repeated questions and important topics.</p></div>
+      <div class="tile"><b>Exam practice</b><p class="small">Generate practice questions from your study material.</p></div>
+    </div>
+  </section>
+
+  <section id="libraryPage" class="hidden">
+    <div class="panel">
+      <h1>Personal Study Library</h1>
+      <p>Organise your study material by subject and chapter.</p>
+      <label>Subject</label><select><option>Botany</option><option>Zoology</option><option>Chemistry</option><option>Other</option></select>
+      <label>Chapter or topic</label><input placeholder="Enter chapter or topic">
+      <label>Upload books, notes, images or PDFs</label><input type="file" accept="image/*,.pdf,.txt,.doc,.docx" multiple>
+      <button disabled>Save to Cloud Library (storage not connected)</button>
+      <div class="notice">Your private cloud library will be connected after we configure Cloudflare D1 and R2.</div>
+    </div>
+  </section>
+
+  <section id="notesPage" class="hidden">
+    <div class="panel">
+      <h1>Handwritten Notes Converter</h1>
+      <p>Convert handwritten pages into editable, corrected text.</p>
+      <label>Notes language</label><select><option>Auto detect</option><option>English</option><option>Hindi</option><option>Assamese</option><option>Bengali</option><option>Other / Mixed</option></select>
+      <label>Upload handwritten notes</label><input type="file" accept="image/*" multiple>
+      <label>Converted text (editable)</label><textarea placeholder="Your extracted text will appear here after OCR is connected."></textarea>
+      <button disabled>Convert and correct (OCR not connected)</button>
+      <button class="secondary" onclick="downloadText()">Download text file</button>
+      <p class="small">Unclear handwriting should be flagged rather than guessed. Scientific names and formulas should be preserved.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="nav hidden" id="nav">
+  <button class="active" onclick="page('home')">⌂ Home</button>
+  <button onclick="page('library')">▤ Library</button>
+  <button onclick="page('notes')">✎ Notes Tool</button>
+  <button onclick="logout()">Exit</button>
+</nav>
+<footer>SAI Study AI · Account and cloud services will be connected in the next steps</footer>
+
+<script>
+function showAuth(which){
+  ['welcome','createBox','loginBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById(which==='create'?'createBox':which==='login'?'loginBox':'welcome').classList.remove('hidden');
 }
-if(synth){ loadVoices(); if(typeof synth.onvoiceschanged!=="undefined") synth.onvoiceschanged=loadVoices; }
-else { audioStatus.textContent="Sorry, this browser does not support built-in speech. Try opening SAI AI Studio in Chrome."; }
-document.getElementById("speak").addEventListener("click",()=>{
-  const text=document.getElementById("audioText").value.trim();
-  if(!text){audioStatus.textContent="Please enter some text first.";return;}
-  if(!synth){audioStatus.textContent="Speech is not supported in this browser. Try Chrome on Android.";return;}
-  synth.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang=languageSelect.value;
-  utterance.rate=Number(document.getElementById("speechRate").value);
-  const selected=voiceSelect.value;
-  const voices=synth.getVoices();
-  if(selected!=="" && voices[Number(selected)]) utterance.voice=voices[Number(selected)];
-  utterance.onstart=()=>audioStatus.textContent="Speaking… Your audio is playing here in SAI AI Studio.";
-  utterance.onend=()=>audioStatus.textContent="Finished speaking. You can change the text and play again.";
-  utterance.onerror=(event)=>audioStatus.textContent="Could not play speech: "+event.error+". Check that your phone has a voice installed for this language.";
-  synth.speak(utterance);
-});
-document.getElementById("pause").addEventListener("click",()=>{
-  if(!synth)return;
-  if(synth.speaking && !synth.paused){synth.pause();audioStatus.textContent="Speech paused.";}
-  else if(synth.paused){synth.resume();audioStatus.textContent="Speech resumed.";}
-  else audioStatus.textContent="There is no speech playing right now.";
-});
-document.getElementById("stop").addEventListener("click",()=>{if(synth)synth.cancel();audioStatus.textContent="Speech stopped.";});
+function demoCreate(){alert('This is the design preview only. We will connect real secure account creation before launch.');}
+function demoLogin(){alert('Login is not connected yet. We will connect it after setting up the backend.');}
+function page(name){
+  ['homePage','libraryPage','notesPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById(name+'Page').classList.remove('hidden');
+  [...document.querySelectorAll('.nav button')].forEach((b,i)=>b.classList.toggle('active',i===({home:0,library:1,notes:2}[name])));
+}
+function logout(){
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('nav').classList.add('hidden');
+  document.getElementById('auth').classList.remove('hidden');
+  document.getElementById('accountLabel').textContent='Not signed in';
+  showAuth('welcome');
+}
+function downloadText(){
+  const text=document.querySelector('#notesPage textarea').value;
+  if(!text.trim()){alert('Please enter or convert some text first.');return;}
+  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='SAI-study-notes.txt';a.click();URL.revokeObjectURL(url);
+}
 </script>
 </body>
-</html>
+  </html>
