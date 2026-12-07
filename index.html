@@ -100,42 +100,12 @@ footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
       <p class="small">Unclear handwriting should be flagged rather than guessed. Scientific names and formulas should be preserved.</p>
     </div>
   </section>
-
-  <section id="readerPage" class="hidden">
-    <div class="panel">
-      <h1>Read Text</h1>
-      <p>Listen to your text using the voice engine available on your Android phone or browser. Your text stays on this device.</p>
-      <label>Text to read</label>
-      <textarea id="readerText" placeholder="Type or paste English, Hindi, or other supported text here..."></textarea>
-      <label>Language</label>
-      <select id="readerLanguage">
-        <option value="hi-IN">Hindi (India)</option>
-        <option value="en-IN" selected>English (India)</option>
-        <option value="en-US">English (US)</option>
-        <option value="as-IN">Assamese (if available on your device)</option>
-        <option value="bn-IN">Bengali (India)</option>
-      </select>
-      <label>Available voice</label>
-      <select id="readerVoice"><option value="">Use phone's default voice</option></select>
-      <label>Speaking speed</label>
-      <select id="readerRate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
-      <div class="row">
-        <button onclick="readText()">▶ Read</button>
-        <button class="secondary" onclick="pauseText()">Ⅱ Pause / Resume</button>
-        <button class="secondary" onclick="stopText()">■ Stop</button>
-      </div>
-      <div id="readerStatus" class="notice">Ready. Choose a language and tap Read.</div>
-      <p class="small">Voice availability depends on the speech voices installed on your phone and browser. This feature plays speech but does not create an MP3/WAV download.</p>
-    </div>
-  </section>
-
 </main>
 
 <nav class="nav hidden" id="nav">
   <button class="active" onclick="page('home')">⌂ Home</button>
   <button onclick="page('library')">▤ Library</button>
   <button onclick="page('notes')">✎ Notes Tool</button>
-  <button onclick="page('reader')">🔊 Read Text</button>
   <button onclick="logout()">Exit</button>
 </nav>
 <footer>SAI Study AI · Account and cloud services will be connected in the next steps</footer>
@@ -150,7 +120,7 @@ function demoLogin(){alert('Login is not connected yet. We will connect it after
 function page(name){
   ['homePage','libraryPage','notesPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   document.getElementById(name+'Page').classList.remove('hidden');
-  [...document.querySelectorAll('.nav button')].forEach((b,i)=>b.classList.toggle('active',i===({home:0,library:1,notes:2,reader:3}[name])));
+  [...document.querySelectorAll('.nav button')].forEach((b,i)=>b.classList.toggle('active',i===({home:0,library:1,notes:2}[name])));
 }
 function logout(){
   document.getElementById('app').classList.add('hidden');
@@ -159,54 +129,6 @@ function logout(){
   document.getElementById('accountLabel').textContent='Not signed in';
   showAuth('welcome');
 }
-
-const readerSynth = window.speechSynthesis;
-function loadReaderVoices(){
-  const select=document.getElementById('readerVoice');
-  if(!select || !readerSynth) return;
-  const previous=select.value;
-  select.innerHTML='<option value="">Use phone\'s default voice</option>';
-  readerSynth.getVoices().forEach((voice,index)=>{
-    const option=document.createElement('option');
-    option.value=String(index);
-    option.textContent=voice.name+' ('+voice.lang+')';
-    select.appendChild(option);
-  });
-  if(previous && [...select.options].some(o=>o.value===previous)) select.value=previous;
-}
-if(readerSynth){
-  loadReaderVoices();
-  if(typeof readerSynth.onvoiceschanged!=='undefined') readerSynth.onvoiceschanged=loadReaderVoices;
-}else{
-  const status=document.getElementById('readerStatus');
-  if(status) status.textContent='Speech is not supported in this browser. Please try Chrome on Android.';
-}
-function readText(){
-  const value=document.getElementById('readerText').value.trim();
-  const status=document.getElementById('readerStatus');
-  if(!value){status.textContent='Please type or paste some text first.';return;}
-  if(!readerSynth){status.textContent='Speech is not supported in this browser. Try Chrome on Android.';return;}
-  readerSynth.cancel();
-  const utterance=new SpeechSynthesisUtterance(value);
-  utterance.lang=document.getElementById('readerLanguage').value;
-  utterance.rate=Number(document.getElementById('readerRate').value);
-  const selected=document.getElementById('readerVoice').value;
-  const voices=readerSynth.getVoices();
-  if(selected!=='' && voices[Number(selected)]) utterance.voice=voices[Number(selected)];
-  utterance.onstart=()=>status.textContent='Speaking…';
-  utterance.onend=()=>status.textContent='Finished reading. You can play it again.';
-  utterance.onerror=e=>status.textContent='Could not play speech: '+e.error+'. Check that a voice for this language is installed.';
-  readerSynth.speak(utterance);
-}
-function pauseText(){
-  if(!readerSynth)return;
-  const status=document.getElementById('readerStatus');
-  if(readerSynth.speaking && !readerSynth.paused){readerSynth.pause();status.textContent='Speech paused.';}
-  else if(readerSynth.paused){readerSynth.resume();status.textContent='Speech resumed.';}
-  else status.textContent='There is no speech playing right now.';
-}
-function stopText(){if(readerSynth)readerSynth.cancel();document.getElementById('readerStatus').textContent='Speech stopped.';}
-
 function downloadText(){
   const text=document.querySelector('#notesPage textarea').value;
   if(!text.trim()){alert('Please enter or convert some text first.');return;}
@@ -215,4 +137,4 @@ function downloadText(){
 }
 </script>
 </body>
-                                              </html>
+  </html>
