@@ -7,268 +7,433 @@
 <title>SAI Study AI</title>
 <style>
 :root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9aabc5;--accent:#7c9cff;--line:#2a3a55}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101a2c);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101a2c);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 header{padding:20px 16px 12px;display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
 .logo{font-size:22px;font-weight:800;letter-spacing:.3px}.logo span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);margin-top:4px}
-main{max-width:900px;margin:auto;padding:12px 16px 100px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
-h1{font-size:25px;margin:8px 0}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);line-height:1.5}
+main{max-width:900px;margin:auto;padding:12px 16px 100px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+h1{font-size:25px;margin:8px 0}h2{font-size:19px;margin:0 0 12px}
+p{color:var(--muted);line-height:1.5}
 button,.btn{border:0;border-radius:12px;background:var(--accent);color:#071126;font-weight:700;padding:13px 16px;font-size:14px;cursor:pointer}
 button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,textarea,select{width:100%;background:#0b1526;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:13px;margin:6px 0 12px;font-size:15px}
-textarea{min-height:120px;resize:vertical}label{font-size:13px;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}
+textarea{min-height:120px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.hidden{display:none!important}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220f2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.nav button{flex:1;max-width:190px;background:transparent;color:var(--muted);padding:11px 5px;font-size:12px}.nav button.active{background:var(--panel2);color:var(--text)}
+.nav button{flex:1;max-width:190px;background:transparent;color:var(--muted);padding:11px 5px;font-size:12px}
+.nav button.active{background:var(--panel2);color:var(--text)}
 .tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px;flex:1;min-width:130px}
-.small{font-size:12px;color:var(--muted)}.notice{border:1px dashed #526789;border-radius:12px;padding:12px;color:var(--muted);font-size:13px;line-height:1.45}
-#auth{max-width:500px;margin:35px auto;padding:0 16px}.auth-actions{display:grid;gap:12px;margin-top:22px}.auth-actions button{width:100%;padding:16px}
+.small{font-size:12px;color:var(--muted)}
+.notice{border:1px dashed #526789;border-radius:12px;padding:12px;color:var(--muted);font-size:13px;line-height:1.45}
+#auth{max-width:500px;margin:35px auto;padding:0 16px}
+.auth-actions{display:grid;gap:12px;margin-top:22px}
+.auth-actions button{width:100%;padding:16px}
 footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-<header><div><div class="logo">SAI <span>Study AI</span></div><div class="tag">Your personal AI-powered study space</div></div><div id="accountLabel" class="small">Not signed in</div></header>
+
+<header>
+<div>
+<div class="logo">SAI <span>Study AI</span></div>
+<div class="tag">Your personal AI-powered study space</div>
+</div>
+<div id="accountLabel" class="small">Not signed in</div>
+</header>
 
 <section id="auth">
-  <div class="panel" id="welcome">
-    <h1>Welcome to SAI Study AI</h1>
-    <p>Study smarter with your notes, books and AI study tools.</p>
-    <div class="auth-actions">
-      <button onclick="showAuth('create')">＋ New Account</button>
-      <button class="secondary" onclick="showAuth('login')">I Have an Account</button>
-    </div>
-    <p class="small">No Gmail, email address or phone number required.</p>
-  </div>
-  <div class="panel hidden" id="createBox">
-    <h2>Create a new account</h2>
-    <label>Choose a username</label><input id="newUser" placeholder="Enter username" autocomplete="username">
-    <label>Create a password</label><input id="newPass" type="password" placeholder="Create password" autocomplete="new-password">
-    <button id="createBtn" onclick="createAccount()">Create account</button>
-    <button class="secondary" onclick="showAuth('welcome')">Back</button>
-    <p id="createStatus" class="notice">Choose a username and password (at least 8 characters). Your Study ID will be generated automatically.</p>
-  </div>
-  <div class="panel hidden" id="loginBox">
-    <h2>Access your account</h2>
-    <label>Study ID</label><input id="studyId" placeholder="Example: SAI-1234-ABCD">
-    <label>Password</label><input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password">
-    <button id="loginBtn" onclick="loginAccount()">Continue</button>
-    <button class="secondary" onclick="showAuth('welcome')">Back</button>
-    <p id="loginStatus" class="notice">Enter your Study ID and password to sign in.</p>
-  </div>
+<div class="panel" id="welcome">
+<h1>Welcome to SAI Study AI</h1>
+<p>Study smarter with your notes, books and AI study tools.</p>
+
+<div class="auth-actions">
+<button onclick="showAuth('create')">＋ New Account</button>
+<button class="secondary" onclick="showAuth('login')">I Have an Account</button>
+<button class="secondary" onclick="continueAsGuest()">Continue without Login</button>
+</div>
+
+<p class="small">No Gmail, email address or phone number required.</p>
+</div>
+
+<div class="panel hidden" id="createBox">
+<h2>Create a new account</h2>
+<label>Choose a username</label>
+<input id="newUser" placeholder="Enter username" autocomplete="username">
+<label>Create a password</label>
+<input id="newPass" type="password" placeholder="Create password" autocomplete="new-password">
+<button id="createBtn" onclick="createAccount()">Create account</button>
+<button class="secondary" onclick="showAuth('welcome')">Back</button>
+<p id="createStatus" class="notice">Choose a username and password (at least 8 characters). Your Study ID will be generated automatically.</p>
+</div>
+
+<div class="panel hidden" id="loginBox">
+<h2>Access your account</h2>
+<label>Study ID</label>
+<input id="studyId" placeholder="Example: SAI-1234-ABCD">
+<label>Password</label>
+<input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password">
+<button id="loginBtn" onclick="loginAccount()">Continue</button>
+<button class="secondary" onclick="showAuth('welcome')">Back</button>
+<p id="loginStatus" class="notice">Enter your Study ID and password to sign in.</p>
+</div>
 </section>
 
 <main id="app" class="hidden">
-  <section id="homePage">
-    <div class="panel">
-      <h1>Ask your study question</h1>
-      <p>Ask a question or upload a question paper. Answers will be connected to your study library and AI service.</p>
-      <label>Search in</label>
-      <select id="scope"><option>Entire library</option><option>Selected subject</option></select>
-      <label>Subject (optional)</label>
-      <select id="subject"><option>Choose subject</option><option>Botany</option><option>Zoology</option><option>Chemistry</option><option>Other</option></select>
-      <label>Your question</label><textarea placeholder="Type your question here..."></textarea>
-      <label>Upload question image or PDF</label><input type="file" accept="image/*,.pdf" multiple>
-      <button disabled>Get AI Answer (backend not connected)</button>
-    </div>
-    <div class="row">
-      <div class="tile"><b>Question paper analysis</b><p class="small">Find repeated questions and important topics.</p></div>
-      <div class="tile"><b>Exam practice</b><p class="small">Generate practice questions from your study material.</p></div>
-    </div>
-  </section>
 
-  <section id="libraryPage" class="hidden">
-    <div class="panel">
-      <h1>Personal Study Library</h1>
-      <p>Organise your study material by subject and chapter.</p>
-      <label>Subject</label><select><option>Botany</option><option>Zoology</option><option>Chemistry</option><option>Other</option></select>
-      <label>Chapter or topic</label><input placeholder="Enter chapter or topic">
-      <label>Upload books, notes, images or PDFs</label><input type="file" accept="image/*,.pdf,.txt,.doc,.docx" multiple>
-      <button disabled>Save to Cloud Library (storage not connected)</button>
-      <div class="notice">Your private cloud library will be connected after we configure Cloudflare D1 and R2.</div>
-    </div>
-  </section>
+<section id="homePage">
+<div class="panel">
+<h1>Ask your study question</h1>
+<p>Ask a question or upload a question paper. Answers will be connected to your study library and AI service.</p>
+<label>Search in</label>
+<select id="scope">
+<option>Entire library</option>
+<option>Selected subject</option>
+</select>
+<label>Subject (optional)</label>
+<select id="subject">
+<option>Choose subject</option>
+<option>Botany</option>
+<option>Zoology</option>
+<option>Chemistry</option>
+<option>Other</option>
+</select>
+<label>Your question</label>
+<textarea placeholder="Type your question here..."></textarea>
+<label>Upload question image or PDF</label>
+<input type="file" accept="image/*,.pdf" multiple>
+<button disabled>Get AI Answer (backend not connected)</button>
+</div>
 
-  <section id="notesPage" class="hidden">
-    <div class="panel">
-      <h1>Handwritten Notes Converter</h1>
-      <p>Convert handwritten pages into editable, corrected text.</p>
-      <label>Notes language</label><select><option>Auto detect</option><option>English</option><option>Hindi</option><option>Assamese</option><option>Bengali</option><option>Other / Mixed</option></select>
-      <label>Upload handwritten notes</label><input type="file" accept="image/*" multiple>
-      <label>Converted text (editable)</label><textarea placeholder="Your extracted text will appear here after OCR is connected."></textarea>
-      <button disabled>Convert and correct (OCR not connected)</button>
-      <button class="secondary" onclick="downloadText()">Download text file</button>
-      <p class="small">Unclear handwriting should be flagged rather than guessed. Scientific names and formulas should be preserved.</p>
-    </div>
-  </section>
+<div class="row">
+<div class="tile">
+<b>Question paper analysis</b>
+<p class="small">Find repeated questions and important topics.</p>
+</div>
+<div class="tile">
+<b>Exam practice</b>
+<p class="small">Generate practice questions from your study material.</p>
+</div>
+</div>
+</section>
 
-  <section id="readerPage" class="hidden">
-    <div class="panel">
-      <h1>Read Text</h1>
-      <p>Listen to your text using the voice engine available on your Android phone or browser. Your text stays on this device.</p>
-      <label>Text to read</label>
-      <textarea id="readerText" placeholder="Type or paste English, Hindi, or other supported text here..."></textarea>
-      <label>Language</label>
-      <select id="readerLanguage">
-        <option value="hi-IN">Hindi (India)</option>
-        <option value="en-IN" selected>English (India)</option>
-        <option value="en-US">English (US)</option>
-        <option value="as-IN">Assamese (if available on your device)</option>
-        <option value="bn-IN">Bengali (India)</option>
-      </select>
-      <label>Available voice</label>
-      <select id="readerVoice"><option value="">Use phone's default voice</option></select>
-      <label>Speaking speed</label>
-      <select id="readerRate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
-      <div class="row">
-        <button onclick="readText()">▶ Read</button>
-        <button class="secondary" onclick="pauseText()">Ⅱ Pause / Resume</button>
-        <button class="secondary" onclick="stopText()">■ Stop</button>
-      </div>
-      <div id="readerStatus" class="notice">Ready. Choose a language and tap Read.</div>
-      <p class="small">Voice availability depends on the speech voices installed on your phone and browser. This feature plays speech but does not create an MP3/WAV download.</p>
-    </div>
-  </section>
+<section id="libraryPage" class="hidden">
+<div class="panel">
+<h1>Personal Study Library</h1>
+<p>Organise your study material by subject and chapter.</p>
+<label>Subject</label>
+<select>
+<option>Botany</option>
+<option>Zoology</option>
+<option>Chemistry</option>
+<option>Other</option>
+</select>
+<label>Chapter or topic</label>
+<input placeholder="Enter chapter or topic">
+<label>Upload books, notes, images or PDFs</label>
+<input type="file" accept="image/*,.pdf,.txt,.doc,.docx" multiple>
+<button disabled>Save to Cloud Library (storage not connected)</button>
+<div class="notice">Your private cloud library will be connected after we configure Cloudflare D1 and R2.</div>
+</div>
+</section>
+
+<section id="notesPage" class="hidden">
+<div class="panel">
+<h1>Handwritten Notes Converter</h1>
+<p>Convert handwritten pages into editable, corrected text.</p>
+<label>Notes language</label>
+<select>
+<option>Auto detect</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Assamese</option>
+<option>Bengali</option>
+<option>Other / Mixed</option>
+</select>
+<label>Upload handwritten notes</label>
+<input type="file" accept="image/*" multiple>
+<label>Converted text (editable)</label>
+<textarea placeholder="Your extracted text will appear here after OCR is connected."></textarea>
+<button disabled>Convert and correct (OCR not connected)</button>
+<button class="secondary" onclick="downloadText()">Download text file</button>
+<p class="small">Unclear handwriting should be flagged rather than guessed. Scientific names and formulas should be preserved.</p>
+</div>
+</section>
+
+<section id="readerPage" class="hidden">
+<div class="panel">
+<h1>Read Text</h1>
+<p>Listen to your text using the voice engine available on your Android phone or browser. Your text stays on this device.</p>
+<label>Text to read</label>
+<textarea id="readerText" placeholder="Type or paste English, Hindi, or other supported text here..."></textarea>
+<label>Language</label>
+<select id="readerLanguage">
+<option value="hi-IN">Hindi (India)</option>
+<option value="en-IN" selected>English (India)</option>
+<option value="en-US">English (US)</option>
+<option value="as-IN">Assamese (if available on your device)</option>
+<option value="bn-IN">Bengali (India)</option>
+</select>
+<label>Available voice</label>
+<select id="readerVoice">
+<option value="">Use phone's default voice</option>
+</select>
+<label>Speaking speed</label>
+<select id="readerRate">
+<option value="0.8">Slow</option>
+<option value="1" selected>Normal</option>
+<option value="1.15">Fast</option>
+</select>
+<div class="row">
+<button onclick="readText()">▶ Read</button>
+<button class="secondary" onclick="pauseText()">Ⅱ Pause / Resume</button>
+<button class="secondary" onclick="stopText()">■ Stop</button>
+</div>
+<div id="readerStatus" class="notice">Ready. Choose a language and tap Read.</div>
+<p class="small">Voice availability depends on the speech voices installed on your phone and browser. This feature plays speech but does not create an MP3/WAV download.</p>
+</div>
+</section>
 
 </main>
 
 <nav class="nav hidden" id="nav">
-  <button class="active" onclick="page('home')">⌂ Home</button>
-  <button onclick="page('library')">▤ Library</button>
-  <button onclick="page('notes')">✎ Notes Tool</button>
-  <button onclick="page('reader')">🔊 Read Text</button>
-  <button onclick="logout()">Exit</button>
+<button class="active" onclick="page('home')">⌂ Home</button>
+<button onclick="page('library')">▤ Library</button>
+<button onclick="page('notes')">✎ Notes Tool</button>
+<button onclick="page('reader')">🔊 Read Text</button>
+<button onclick="logout()">Exit</button>
 </nav>
+
 <footer>SAI Study AI · Your study space</footer>
 
 <script>
 function showAuth(which){
-  ['welcome','createBox','loginBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-  document.getElementById(which==='create'?'createBox':which==='login'?'loginBox':'welcome').classList.remove('hidden');
+['welcome','createBox','loginBox'].forEach(id=>{
+document.getElementById(id).classList.add('hidden');
+});
+document.getElementById(
+which==='create'?'createBox':
+which==='login'?'loginBox':'welcome'
+).classList.remove('hidden');
 }
+
 const API_BASE = "https://sai-study-auth.sai5454786.workers.dev";
 
-function setStatus(id, message){
-  const el=document.getElementById(id);
-  if(el) el.textContent=message;
+function setStatus(id,message){
+const el=document.getElementById(id);
+if(el) el.textContent=message;
+}
+
+/* GUEST ACCESS */
+function continueAsGuest(){
+localStorage.removeItem('sai_study_token');
+enterApp('Guest mode');
 }
 
 async function createAccount(){
-  const username=document.getElementById('newUser').value.trim();
-  const password=document.getElementById('newPass').value;
-  const button=document.getElementById('createBtn');
-  setStatus('createStatus','Creating your account…');
-  button.disabled=true;
-  try{
-    const response=await fetch(API_BASE+'/auth/register',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({username,password})
-    });
-    const data=await response.json();
-    if(!response.ok) throw new Error(data.error || 'Account creation failed.');
-    if(data.token) localStorage.setItem('sai_study_token',data.token);
-    setStatus('createStatus','Account created! Your Study ID is: '+data.studyId+'. Save it safely.');
-    alert('Your account is ready!\n\nStudy ID: '+data.studyId+'\nUsername: '+data.username+'\n\nPlease save your Study ID. You need it to log in on another device.');
-    enterApp(data.username);
-  }catch(error){
-    setStatus('createStatus',error.message+' Please check your details and try again.');
-  }finally{button.disabled=false;}
+const username=document.getElementById('newUser').value.trim();
+const password=document.getElementById('newPass').value;
+const button=document.getElementById('createBtn');
+
+setStatus('createStatus','Creating your account…');
+button.disabled=true;
+
+try{
+const response=await fetch(API_BASE+'/auth/register',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({username,password})
+});
+
+const data=await response.json();
+
+if(!response.ok) throw new Error(data.error || 'Account creation failed.');
+
+if(data.token) localStorage.setItem('sai_study_token',data.token);
+
+setStatus('createStatus','Account created! Your Study ID is: '+data.studyId+'. Save it safely.');
+
+alert('Your account is ready!\n\nStudy ID: '+data.studyId+'\nUsername: '+data.username+'\n\nPlease save your Study ID. You need it to log in on another device.');
+
+enterApp(data.username);
+
+}catch(error){
+setStatus('createStatus',error.message+' Please check your details and try again.');
+}finally{
+button.disabled=false;
+}
 }
 
 async function loginAccount(){
-  const studyId=document.getElementById('studyId').value.trim();
-  const password=document.getElementById('loginPass').value;
-  const button=document.getElementById('loginBtn');
-  setStatus('loginStatus','Signing in…');
-  button.disabled=true;
-  try{
-    const response=await fetch(API_BASE+'/auth/login',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({studyId,password})
-    });
-    const data=await response.json();
-    if(!response.ok) throw new Error(data.error || 'Login failed.');
-    if(data.token) localStorage.setItem('sai_study_token',data.token);
-    enterApp(data.username);
-  }catch(error){
-    setStatus('loginStatus',error.message);
-  }finally{button.disabled=false;}
+const studyId=document.getElementById('studyId').value.trim();
+const password=document.getElementById('loginPass').value;
+const button=document.getElementById('loginBtn');
+
+setStatus('loginStatus','Signing in…');
+button.disabled=true;
+
+try{
+const response=await fetch(API_BASE+'/auth/login',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({studyId,password})
+});
+
+const data=await response.json();
+
+if(!response.ok) throw new Error(data.error || 'Login failed.');
+
+if(data.token) localStorage.setItem('sai_study_token',data.token);
+
+enterApp(data.username);
+
+}catch(error){
+setStatus('loginStatus',error.message);
+}finally{
+button.disabled=false;
+}
 }
 
 function enterApp(username){
-  document.getElementById('auth').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  document.getElementById('nav').classList.remove('hidden');
-  document.getElementById('accountLabel').textContent=username || 'Signed in';
-  page('home');
+document.getElementById('auth').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('nav').classList.remove('hidden');
+document.getElementById('accountLabel').textContent=username || 'Signed in';
+page('home');
 }
+
 function page(name){
-  ['homePage','libraryPage','notesPage','readerPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-  document.getElementById(name+'Page').classList.remove('hidden');
-  [...document.querySelectorAll('.nav button')].forEach((b,i)=>b.classList.toggle('active',i===({home:0,library:1,notes:2,reader:3}[name])));
+['homePage','libraryPage','notesPage','readerPage'].forEach(id=>{
+document.getElementById(id).classList.add('hidden');
+});
+
+document.getElementById(name+'Page').classList.remove('hidden');
+
+[...document.querySelectorAll('.nav button')].forEach((b,i)=>{
+b.classList.toggle('active',i===({home:0,library:1,notes:2,reader:3}[name]));
+});
 }
+
 function logout(){
-  localStorage.removeItem('sai_study_token');
-  if(readerSynth) readerSynth.cancel();
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('nav').classList.add('hidden');
-  document.getElementById('auth').classList.remove('hidden');
-  document.getElementById('accountLabel').textContent='Not signed in';
-  showAuth('welcome');
+localStorage.removeItem('sai_study_token');
+if(readerSynth) readerSynth.cancel();
+
+document.getElementById('app').classList.add('hidden');
+document.getElementById('nav').classList.add('hidden');
+document.getElementById('auth').classList.remove('hidden');
+document.getElementById('accountLabel').textContent='Not signed in';
+
+showAuth('welcome');
 }
 
 const readerSynth = window.speechSynthesis;
+
 function loadReaderVoices(){
-  const select=document.getElementById('readerVoice');
-  if(!select || !readerSynth) return;
-  const previous=select.value;
-  select.innerHTML='<option value="">Use phone\'s default voice</option>';
-  readerSynth.getVoices().forEach((voice,index)=>{
-    const option=document.createElement('option');
-    option.value=String(index);
-    option.textContent=voice.name+' ('+voice.lang+')';
-    select.appendChild(option);
-  });
-  if(previous && [...select.options].some(o=>o.value===previous)) select.value=previous;
+const select=document.getElementById('readerVoice');
+if(!select || !readerSynth) return;
+
+const previous=select.value;
+select.innerHTML='<option value="">Use phone\'s default voice</option>';
+
+readerSynth.getVoices().forEach((voice,index)=>{
+const option=document.createElement('option');
+option.value=String(index);
+option.textContent=voice.name+' ('+voice.lang+')';
+select.appendChild(option);
+});
+
+if(previous && [...select.options].some(o=>o.value===previous)){
+select.value=previous;
 }
+}
+
 if(readerSynth){
-  loadReaderVoices();
-  if(typeof readerSynth.onvoiceschanged!=='undefined') readerSynth.onvoiceschanged=loadReaderVoices;
+loadReaderVoices();
+if(typeof readerSynth.onvoiceschanged!=='undefined'){
+readerSynth.onvoiceschanged=loadReaderVoices;
+}
 }else{
-  const status=document.getElementById('readerStatus');
-  if(status) status.textContent='Speech is not supported in this browser. Please try Chrome on Android.';
+const status=document.getElementById('readerStatus');
+if(status) status.textContent='Speech is not supported in this browser. Please try Chrome on Android.';
 }
+
 function readText(){
-  const value=document.getElementById('readerText').value.trim();
-  const status=document.getElementById('readerStatus');
-  if(!value){status.textContent='Please type or paste some text first.';return;}
-  if(!readerSynth){status.textContent='Speech is not supported in this browser. Try Chrome on Android.';return;}
-  readerSynth.cancel();
-  const utterance=new SpeechSynthesisUtterance(value);
-  utterance.lang=document.getElementById('readerLanguage').value;
-  utterance.rate=Number(document.getElementById('readerRate').value);
-  const selected=document.getElementById('readerVoice').value;
-  const voices=readerSynth.getVoices();
-  if(selected!=='' && voices[Number(selected)]) utterance.voice=voices[Number(selected)];
-  utterance.onstart=()=>status.textContent='Speaking…';
-  utterance.onend=()=>status.textContent='Finished reading. You can play it again.';
-  utterance.onerror=e=>status.textContent='Could not play speech: '+e.error+'. Check that a voice for this language is installed.';
-  readerSynth.speak(utterance);
+const value=document.getElementById('readerText').value.trim();
+const status=document.getElementById('readerStatus');
+
+if(!value){
+status.textContent='Please type or paste some text first.';
+return;
 }
+
+if(!readerSynth){
+status.textContent='Speech is not supported in this browser. Try Chrome on Android.';
+return;
+}
+
+readerSynth.cancel();
+
+const utterance=new SpeechSynthesisUtterance(value);
+utterance.lang=document.getElementById('readerLanguage').value;
+utterance.rate=Number(document.getElementById('readerRate').value);
+
+const selected=document.getElementById('readerVoice').value;
+const voices=readerSynth.getVoices();
+
+if(selected!=='' && voices[Number(selected)]){
+utterance.voice=voices[Number(selected)];
+}
+
+utterance.onstart=()=>status.textContent='Speaking…';
+utterance.onend=()=>status.textContent='Finished reading. You can play it again.';
+utterance.onerror=e=>status.textContent='Could not play speech: '+e.error+'. Check that a voice for this language is installed.';
+
+readerSynth.speak(utterance);
+}
+
 function pauseText(){
-  if(!readerSynth)return;
-  const status=document.getElementById('readerStatus');
-  if(readerSynth.speaking && !readerSynth.paused){readerSynth.pause();status.textContent='Speech paused.';}
-  else if(readerSynth.paused){readerSynth.resume();status.textContent='Speech resumed.';}
-  else status.textContent='There is no speech playing right now.';
+if(!readerSynth)return;
+
+const status=document.getElementById('readerStatus');
+
+if(readerSynth.speaking && !readerSynth.paused){
+readerSynth.pause();
+status.textContent='Speech paused.';
+}else if(readerSynth.paused){
+readerSynth.resume();
+status.textContent='Speech resumed.';
+}else{
+status.textContent='There is no speech playing right now.';
 }
-function stopText(){if(readerSynth)readerSynth.cancel();document.getElementById('readerStatus').textContent='Speech stopped.';}
+}
+
+function stopText(){
+if(readerSynth)readerSynth.cancel();
+document.getElementById('readerStatus').textContent='Speech stopped.';
+}
 
 function downloadText(){
-  const text=document.querySelector('#notesPage textarea').value;
-  if(!text.trim()){alert('Please enter or convert some text first.');return;}
-  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='SAI-study-notes.txt';a.click();URL.revokeObjectURL(url);
+const text=document.querySelector('#notesPage textarea').value;
+
+if(!text.trim()){
+alert('Please enter or convert some text first.');
+return;
+}
+
+const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+
+a.href=url;
+a.download='SAI-study-notes.txt';
+a.click();
+
+URL.revokeObjectURL(url);
 }
 </script>
+
 </body>
 </html>
