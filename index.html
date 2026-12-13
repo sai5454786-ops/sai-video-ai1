@@ -1,40 +1,207 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#edf2ff">
 <title>SAI Study AI</title>
+
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9aabc5;--accent:#7c9cff;--line:#2a3a55}
+:root{
+--ink:#263451;
+--muted:#78849b;
+--blue:#6689ef;
+--purple:#9278e9;
+--line:#e5e9f2;
+--white:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#0b1220,#101a2c);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{padding:20px 16px 12px;display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
-.logo{font-size:22px;font-weight:800;letter-spacing:.3px}.logo span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);margin-top:4px}
-main{max-width:900px;margin:auto;padding:12px 16px 100px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
-h1{font-size:25px;margin:8px 0}h2{font-size:19px;margin:0 0 12px}
-p{color:var(--muted);line-height:1.5}
-button,.btn{border:0;border-radius:12px;background:var(--accent);color:#071126;font-weight:700;padding:13px 16px;font-size:14px;cursor:pointer}
-button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
-button:disabled{opacity:.45;cursor:not-allowed}
-input,textarea,select{width:100%;background:#0b1526;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:13px;margin:6px 0 12px;font-size:15px}
-textarea{min-height:120px;resize:vertical}
-label{font-size:13px;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-.hidden{display:none!important}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220f2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.nav button{flex:1;max-width:190px;background:transparent;color:var(--muted);padding:11px 5px;font-size:12px}
-.nav button.active{background:var(--panel2);color:var(--text)}
-.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px;flex:1;min-width:130px}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:var(--ink);
+background:#f5f7fc;
+min-height:100vh;
+}
+header{
+padding:18px 16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+max-width:1000px;
+margin:auto;
+}
+.logo{font-size:23px;font-weight:900;color:#526fd0}
+.logo span{color:#9879df}
+.tag{font-size:11px;color:var(--muted);margin-top:4px}
+main{max-width:950px;margin:auto;padding:12px 16px 110px}
+h1{font-size:25px;margin:8px 0 12px}
+h2{font-size:19px;margin:0 0 12px}
+p{line-height:1.55;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:700;color:#69758e;margin-top:12px}
+input,textarea,select{
+width:100%;padding:13px;margin:7px 0 12px;
+border:1px solid #dfe5f0;border-radius:12px;
+background:#fff;color:#263451;font-size:15px;
+outline:none;
+}
+input:focus,textarea:focus,select:focus{
+border-color:#8c9ff0;box-shadow:0 0 0 3px #8c9ff022
+}
+textarea{min-height:125px;resize:vertical}
+button{
+border:0;border-radius:12px;padding:13px 16px;
+background:linear-gradient(110deg,#6689ef,#9278e9);
+color:white;font-size:14px;font-weight:700;
+cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{
+background:#fff;color:#596b9b;border:1px solid #dfe5f0
+}
+button.danger{background:#fff0f0;color:#c34c5b;border:1px solid #ffd9dc}
+button.soft{background:#edf0ff;color:#5b6fc2}
+button:active{transform:scale(.98)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.panel{
+background:white;border:1px solid var(--line);
+border-radius:21px;padding:19px;margin:13px 0;
+box-shadow:0 7px 24px #27385b0a;
+}
 .small{font-size:12px;color:var(--muted)}
-.notice{border:1px dashed #526789;border-radius:12px;padding:12px;color:var(--muted);font-size:13px;line-height:1.45}
+.notice{
+padding:12px;border-radius:13px;background:#f2f5ff;
+color:#687696;font-size:13px;line-height:1.5;margin-top:12px
+}
+.hidden{display:none!important}
+footer{text-align:center;padding:22px;color:#9aa3b4;font-size:11px}
+
+/* LOGIN DESIGN */
 #auth{max-width:500px;margin:35px auto;padding:0 16px}
-.auth-actions{display:grid;gap:12px;margin-top:22px}
-.auth-actions button{width:100%;padding:16px}
-footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
+#auth .panel{
+background:linear-gradient(145deg,#fff,#f1f2ff);
+border:1px solid #e5e4ff;
+padding:25px;
+box-shadow:0 15px 40px #7771bb18
+}
+#auth h1{font-size:28px;color:#4f64b7}
+#auth button{width:100%;margin:5px 0}
+.auth-actions{display:grid;gap:10px;margin-top:22px}
+
+/* HOME DESIGN */
+#homePage .panel{
+background:linear-gradient(140deg,#edf3ff,#f6f0ff);
+border-color:#e0e6ff
+}
+#homePage h1{color:#506bc2}
+.tile{
+background:white;border:1px solid #e7e9f6;
+border-radius:18px;padding:17px;flex:1;min-width:130px;
+box-shadow:0 6px 18px #596eaa0a
+}
+.tile b{color:#5c6eae}
+
+/* LIBRARY DESIGN */
+#libraryPage{--lib:#a97843}
+#libraryPage .panel{
+background:#fffaf1;border-color:#f0e5d2
+}
+#libraryPage h1{color:#936c3d}
+#libraryPage input,#libraryPage select{
+background:#fff;border-color:#eadfcf
+}
+.library-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px;margin-top:17px
+}
+.material-card{
+background:#fff;border:1px solid #eee1cc;border-radius:17px;
+padding:13px;box-shadow:0 6px 18px #92784a0b;
+min-width:0
+}
+.material-thumb{
+height:125px;border-radius:12px;background:#f6ead5;
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;margin-bottom:12px;color:#a17a4a;
+font-size:40px
+}
+.material-thumb img{width:100%;height:100%;object-fit:cover}
+.material-card h3{font-size:16px;margin:5px 0;color:#6d5437}
+.material-card p{font-size:12px;margin:5px 0 12px}
+.material-card .row{gap:6px}
+.material-card button{padding:9px 8px;font-size:12px}
+.file-row{
+display:flex;gap:10px;align-items:center;
+padding:11px;background:#fff;border:1px solid #eee5d9;
+border-radius:12px;margin:9px 0
+}
+.file-icon{
+width:43px;height:43px;flex-shrink:0;
+border-radius:10px;background:#f4ead9;
+display:flex;align-items:center;justify-content:center;font-size:21px
+}
+.file-info{flex:1;min-width:0}
+.file-info b{font-size:13px;display:block;overflow-wrap:anywhere}
+.file-info span{font-size:11px;color:#948675}
+.file-row button{padding:8px;font-size:11px}
+
+/* NOTES DESIGN */
+#notesPage .panel{
+background:linear-gradient(145deg,#f0f8ee,#fffdf4);
+border-color:#dfeada
+}
+#notesPage h1{color:#557e61}
+
+/* READER DESIGN */
+#readerPage .panel{
+background:linear-gradient(145deg,#f2efff,#f4f7ff);
+border-color:#e2dcff
+}
+#readerPage h1{color:#7563bd}
+#readerPage textarea{min-height:190px}
+#readerStatus{background:#fff;border:1px solid #e4dfff}
+
+/* NAVIGATION */
+.nav{
+position:fixed;bottom:0;left:0;right:0;
+background:#ffffffed;backdrop-filter:blur(15px);
+border-top:1px solid #e8eaf1;
+display:flex;justify-content:center;gap:4px;
+padding:9px 6px calc(9px + env(safe-area-inset-bottom));
+z-index:10
+}
+.nav button{
+flex:1;max-width:180px;background:transparent;
+color:#8791a5;padding:11px 3px;font-size:11px;
+border-radius:11px
+}
+.nav button.active{background:#edf0ff;color:#5e70c1}
+
+/* UPLOAD MODAL */
+.modal-backdrop{
+position:fixed;inset:0;background:#17213b88;
+z-index:20;display:flex;align-items:center;justify-content:center;
+padding:15px
+}
+.modal{
+background:#fffaf2;border-radius:20px;
+padding:20px;width:100%;max-width:520px;
+max-height:85vh;overflow:auto
+}
+.modal h2{color:#88683f}
+.preview-frame{
+width:100%;height:65vh;border:0;border-radius:12px;background:white
+}
+@media(max-width:420px){
+h1{font-size:22px}
+.panel{padding:15px}
+.nav button{font-size:10px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -47,53 +214,53 @@ footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
 
 <section id="auth">
 <div class="panel" id="welcome">
-<h1>Welcome to SAI Study AI</h1>
-<p>Study smarter with your notes, books and AI study tools.</p>
-
+<h1>Welcome to SAI Study AI ✨</h1>
+<p>Your personal space for books, notes, learning and smarter exam preparation.</p>
 <div class="auth-actions">
-<button onclick="showAuth('create')">＋ New Account</button>
+<button onclick="showAuth('create')">＋ Create New Account</button>
 <button class="secondary" onclick="showAuth('login')">I Have an Account</button>
 <button class="secondary" onclick="continueAsGuest()">Continue without Login</button>
 </div>
-
 <p class="small">No Gmail, email address or phone number required.</p>
 </div>
 
 <div class="panel hidden" id="createBox">
-<h2>Create a new account</h2>
+<h2>Create your account</h2>
 <label>Choose a username</label>
 <input id="newUser" placeholder="Enter username" autocomplete="username">
 <label>Create a password</label>
-<input id="newPass" type="password" placeholder="Create password" autocomplete="new-password">
-<button id="createBtn" onclick="createAccount()">Create account</button>
+<input id="newPass" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+<button id="createBtn" onclick="createAccount()">Create Account</button>
 <button class="secondary" onclick="showAuth('welcome')">Back</button>
-<p id="createStatus" class="notice">Choose a username and password (at least 8 characters). Your Study ID will be generated automatically.</p>
+<p id="createStatus" class="notice">Your Study ID will be generated automatically.</p>
 </div>
 
 <div class="panel hidden" id="loginBox">
-<h2>Access your account</h2>
+<h2>Welcome back!</h2>
 <label>Study ID</label>
 <input id="studyId" placeholder="Example: SAI-1234-ABCD">
 <label>Password</label>
 <input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password">
 <button id="loginBtn" onclick="loginAccount()">Continue</button>
 <button class="secondary" onclick="showAuth('welcome')">Back</button>
-<p id="loginStatus" class="notice">Enter your Study ID and password to sign in.</p>
+<p id="loginStatus" class="notice">Enter your Study ID and password.</p>
 </div>
 </section>
 
 <main id="app" class="hidden">
 
+<!-- HOME -->
 <section id="homePage">
 <div class="panel">
-<h1>Ask your study question</h1>
-<p>Ask a question or upload a question paper. Answers will be connected to your study library and AI service.</p>
+<h1>Welcome to your Study Space 👋</h1>
+<p>Organise your study materials and prepare for your examinations.</p>
+<h2>Ask your study question</h2>
 <label>Search in</label>
 <select id="scope">
 <option>Entire library</option>
 <option>Selected subject</option>
 </select>
-<label>Subject (optional)</label>
+<label>Subject</label>
 <select id="subject">
 <option>Choose subject</option>
 <option>Botany</option>
@@ -105,44 +272,53 @@ footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
 <textarea placeholder="Type your question here..."></textarea>
 <label>Upload question image or PDF</label>
 <input type="file" accept="image/*,.pdf" multiple>
-<button disabled>Get AI Answer (backend not connected)</button>
+<button disabled>Get AI Answer (coming soon)</button>
+<div class="notice">AI Question Solver will be connected after the Library and backend are ready.</div>
 </div>
-
 <div class="row">
-<div class="tile">
-<b>Question paper analysis</b>
-<p class="small">Find repeated questions and important topics.</p>
-</div>
-<div class="tile">
-<b>Exam practice</b>
-<p class="small">Generate practice questions from your study material.</p>
-</div>
+<div class="tile"><b>📚 Question paper analysis</b><p class="small">Find repeated questions and important topics.</p></div>
+<div class="tile"><b>🎯 Exam practice</b><p class="small">Practise from your study material.</p></div>
 </div>
 </section>
 
+<!-- LIBRARY -->
 <section id="libraryPage" class="hidden">
 <div class="panel">
-<h1>Personal Study Library</h1>
-<p>Organise your study material by subject and chapter.</p>
-<label>Subject</label>
-<select>
+<h1>📚 My Study Library</h1>
+<p>Create your own study-material collections. Add multiple separate files to each material.</p>
+
+<label>Choose subject</label>
+<select id="librarySubject">
 <option>Botany</option>
 <option>Zoology</option>
 <option>Chemistry</option>
 <option>Other</option>
 </select>
-<label>Chapter or topic</label>
-<input placeholder="Enter chapter or topic">
-<label>Upload books, notes, images or PDFs</label>
-<input type="file" accept="image/*,.pdf,.txt,.doc,.docx" multiple>
-<button disabled>Save to Cloud Library (storage not connected)</button>
-<div class="notice">Your private cloud library will be connected after we configure Cloudflare D1 and R2.</div>
+
+<label>Material name</label>
+<input id="materialName" placeholder="Example: Animal Diversity">
+
+<label>Upload files or images</label>
+<input id="libraryFiles" type="file" accept="image/*,.pdf,.txt,.doc,.docx" multiple>
+
+<button id="saveMaterialBtn" onclick="createLibraryMaterial()">＋ Create Material</button>
+
+<div id="libraryStatus" class="notice">Choose a subject, enter a material name and select one or more files.</div>
+</div>
+
+<div class="panel">
+<h2>My Materials</h2>
+<input id="librarySearch" placeholder="🔍 Search materials..." oninput="renderLibrary()">
+<div id="libraryMaterials" class="library-grid">
+<p class="small">Loading your materials...</p>
+</div>
 </div>
 </section>
 
+<!-- NOTES -->
 <section id="notesPage" class="hidden">
 <div class="panel">
-<h1>Handwritten Notes Converter</h1>
+<h1>✍️ Handwritten Notes Converter</h1>
 <p>Convert handwritten pages into editable, corrected text.</p>
 <label>Notes language</label>
 <select>
@@ -157,16 +333,17 @@ footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
 <input type="file" accept="image/*" multiple>
 <label>Converted text (editable)</label>
 <textarea placeholder="Your extracted text will appear here after OCR is connected."></textarea>
-<button disabled>Convert and correct (OCR not connected)</button>
+<button disabled>Convert and correct (coming soon)</button>
 <button class="secondary" onclick="downloadText()">Download text file</button>
-<p class="small">Unclear handwriting should be flagged rather than guessed. Scientific names and formulas should be preserved.</p>
+<div class="notice">OCR will be connected later. Unclear handwriting should be flagged rather than guessed. Scientific names and formulas should be preserved.</div>
 </div>
 </section>
 
+<!-- READ TEXT -->
 <section id="readerPage" class="hidden">
 <div class="panel">
-<h1>Read Text</h1>
-<p>Listen to your text using the voice engine available on your Android phone or browser. Your text stays on this device.</p>
+<h1>🔊 Read Text</h1>
+<p>Listen to your text using the voice engine available on your Android phone or browser.</p>
 <label>Text to read</label>
 <textarea id="readerText" placeholder="Type or paste English, Hindi, or other supported text here..."></textarea>
 <label>Language</label>
@@ -202,12 +379,33 @@ footer{text-align:center;color:#71839f;font-size:11px;padding:20px}
 <nav class="nav hidden" id="nav">
 <button class="active" onclick="page('home')">⌂ Home</button>
 <button onclick="page('library')">▤ Library</button>
-<button onclick="page('notes')">✎ Notes Tool</button>
+<button onclick="page('notes')">✎ Notes</button>
 <button onclick="page('reader')">🔊 Read Text</button>
 <button onclick="logout()">Exit</button>
 </nav>
 
 <footer>SAI Study AI · Your study space</footer>
+
+<!-- LIBRARY MODAL -->
+<div id="libraryModal" class="modal-backdrop hidden">
+<div class="modal">
+<div class="row" style="align-items:center">
+<h2 id="modalTitle">Material uploads</h2>
+<button class="secondary" style="flex:0 0 auto" onclick="closeLibraryModal()">✕</button>
+</div>
+<div id="modalFiles"></div>
+</div>
+</div>
+
+<div id="previewModal" class="modal-backdrop hidden">
+<div class="modal">
+<div class="row">
+<h2 id="previewTitle">Preview</h2>
+<button class="secondary" style="flex:0 0 auto" onclick="closePreview()">✕</button>
+</div>
+<div id="previewContent"></div>
+</div>
+</div>
 
 <script>
 function showAuth(which){
@@ -309,26 +507,24 @@ function page(name){
 ['homePage','libraryPage','notesPage','readerPage'].forEach(id=>{
 document.getElementById(id).classList.add('hidden');
 });
-
 document.getElementById(name+'Page').classList.remove('hidden');
-
 [...document.querySelectorAll('.nav button')].forEach((b,i)=>{
 b.classList.toggle('active',i===({home:0,library:1,notes:2,reader:3}[name]));
 });
+if(name==='library')renderLibrary();
 }
 
 function logout(){
 localStorage.removeItem('sai_study_token');
 if(readerSynth) readerSynth.cancel();
-
 document.getElementById('app').classList.add('hidden');
 document.getElementById('nav').classList.add('hidden');
 document.getElementById('auth').classList.remove('hidden');
 document.getElementById('accountLabel').textContent='Not signed in';
-
 showAuth('welcome');
 }
 
+/* READ TEXT FUNCTIONS - PRESERVED */
 const readerSynth = window.speechSynthesis;
 
 function loadReaderVoices(){
@@ -433,6 +629,348 @@ a.click();
 
 URL.revokeObjectURL(url);
 }
+
+/* LIBRARY STORAGE - DEVICE ONLY UNTIL R2 IS CONNECTED */
+const DB_NAME='saiStudyLibrary';
+const DB_VERSION=1;
+let libraryDB=null;
+let previewURL=null;
+
+function openLibraryDB(){
+return new Promise((resolve,reject)=>{
+if(!window.indexedDB){
+reject(new Error('Device browser storage is not supported.'));
+return;
+}
+const request=indexedDB.open(DB_NAME,DB_VERSION);
+request.onupgradeneeded=()=>{
+const db=request.result;
+if(!db.objectStoreNames.contains('materials')){
+db.createObjectStore('materials',{keyPath:'id'});
+}
+};
+request.onsuccess=()=>{libraryDB=request.result;resolve(libraryDB)};
+request.onerror=()=>reject(request.error);
+});
+}
+
+function storeRequest(mode,action){
+return new Promise((resolve,reject)=>{
+if(!libraryDB){reject(new Error('Library storage is not ready.'));return;}
+const tx=libraryDB.transaction('materials',mode);
+const store=tx.objectStore('materials');
+let request;
+try{request=action(store)}catch(e){reject(e);return}
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+});
+}
+
+async function getMaterials(){
+return await storeRequest('readonly',s=>s.getAll());
+}
+
+async function getMaterial(id){
+return await storeRequest('readonly',s=>s.get(id));
+}
+
+async function saveMaterial(material){
+return await storeRequest('readwrite',s=>s.put(material));
+}
+
+function makeId(){
+return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+function safeText(value){
+return String(value).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function formatSize(bytes){
+if(bytes<1024)return bytes+' B';
+if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' KB';
+return (bytes/(1024*1024)).toFixed(1)+' MB';
+}
+
+function fileIcon(file){
+if(file.type.startsWith('image/'))return '🖼️';
+  if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))return '📕';
+if(file.name.toLowerCase().endsWith('.doc')||file.name.toLowerCase().endsWith('.docx'))return '📝';
+return '📄';
+}
+
+async function createLibraryMaterial(){
+const subject=document.getElementById('librarySubject').value;
+const name=document.getElementById('materialName').value.trim();
+const input=document.getElementById('libraryFiles');
+const files=[...input.files];
+const button=document.getElementById('saveMaterialBtn');
+
+if(!name){setStatus('libraryStatus','Please enter a material name.');return;}
+if(!files.length){setStatus('libraryStatus','Please select at least one file.');return;}
+
+button.disabled=true;
+setStatus('libraryStatus','Saving your material on this device...');
+
+try{
+const material={
+id:makeId(),
+name,
+subject,
+createdAt:Date.now(),
+files:files.map(file=>({
+id:makeId(),name:file.name,type:file.type,
+size:file.size,blob:file
+}))
+};
+await saveMaterial(material);
+document.getElementById('materialName').value='';
+input.value='';
+setStatus('libraryStatus','Material saved successfully on this device.');
+await renderLibrary();
+}catch(error){
+setStatus('libraryStatus','Could not save files. Your browser may be low on storage. Try smaller files.');
+console.error(error);
+}finally{
+button.disabled=false;
+}
+}
+
+async function renderLibrary(){
+const container=document.getElementById('libraryMaterials');
+if(!container)return;
+
+try{
+const materials=await getMaterials();
+const search=(document.getElementById('librarySearch')?.value||'').toLowerCase();
+const filtered=materials.filter(m=>
+(m.name+' '+m.subject).toLowerCase().includes(search)
+).sort((a,b)=>b.createdAt-a.createdAt);
+
+if(!filtered.length){
+container.innerHTML='<p class="small">No materials found. Create your first study material above.</p>';
+return;
+}
+
+container.innerHTML='';
+
+filtered.forEach(material=>{
+const card=document.createElement('div');
+card.className='material-card';
+
+const first=material.files&&material.files[0];
+const thumb=document.createElement('div');
+thumb.className='material-thumb';
+
+if(first&&first.type.startsWith('image/')&&first.blob){
+const img=document.createElement('img');
+const url=URL.createObjectURL(first.blob);
+img.src=url;
+img.onload=()=>URL.revokeObjectURL(url);
+thumb.appendChild(img);
+}else{
+thumb.textContent=first?fileIcon(first):'📚';
+}
+
+const title=document.createElement('h3');
+title.textContent=material.name;
+const info=document.createElement('p');
+info.textContent=material.subject+' · '+(material.files?.length||0)+' file(s)';
+
+const actions=document.createElement('div');
+actions.className='row';
+
+const
+  view=document.createElement('button');
+view.textContent='View Uploads';
+view.onclick=()=>viewUploads(material.id);
+
+const add=document.createElement('button');
+add.textContent='＋ Add More';
+add.className='soft';
+add.onclick=()=>chooseMoreFiles(material.id);
+
+const rename=document.createElement('button');
+rename.textContent='Rename';
+rename.className='secondary';
+rename.onclick=()=>renameMaterial(material.id);
+
+const del=document.createElement('button');
+del.textContent='Delete';
+del.className='danger';
+del.onclick=()=>deleteMaterial(material.id);
+
+actions.append(view,add,rename,del);
+card.append(thumb,title,info,actions);
+container.appendChild(card);
+});
+}catch(error){
+container.innerHTML='<p class="small">Unable to load materials. Please refresh the page.</p>';
+}
+}
+
+function chooseMoreFiles(id){
+const input=document.createElement('input');
+input.type='file';
+input.multiple=true;
+input.accept='image/*,.pdf,.txt,.doc,.docx';
+input.onchange=()=>addMoreToMaterial(id,input.files);
+input.click();
+}
+
+async function addMoreToMaterial(id,files){
+if(!files||!files.length)return;
+try{
+const material=await getMaterial(id);
+if(!material)return;
+files=[...files];
+files.forEach(file=>{
+material.files.push({
+id:makeId(),name:file.name,type:file.type,
+size:file.size,blob:file
+});
+});
+await saveMaterial(material);
+setStatus('libraryStatus','Additional files added separately to '+material.name+'.');
+await renderLibrary();
+}catch(error){
+alert('Could not add files. Please try smaller files.');
+}
+}
+
+async function viewUploads(id){
+const material=await getMaterial(id);
+if(!material)return;
+document.getElementById('modalTitle').textContent=material.name+' · Uploads';
+const list=document.getElementById('modalFiles');
+list.innerHTML='';
+
+  if(!material.files.length){
+list.innerHTML='<p class="small">No files attached yet.</p>';
+}else{
+material.files.forEach(file=>{
+const row=document.createElement('div');
+row.className='file-row';
+
+const icon=document.createElement('div');
+icon.className='file-icon';
+icon.textContent=fileIcon(file);
+
+const info=document.createElement('div');
+info.className='file-info';
+const b=document.createElement('b');
+b.textContent=file.name;
+const span=document.createElement('span');
+span.textContent=formatSize(file.size);
+info.append(b,span);
+
+const preview=document.createElement('button');
+preview.className='soft';
+preview.textContent='Open';
+preview.onclick=()=>previewFile(material.id,file.id);
+
+const remove=document.createElement('button');
+remove.className='danger';
+remove.textContent='Delete';
+remove.onclick=()=>deleteAttachedFile(material.id,file.id);
+
+row.append(icon,info,preview,remove);
+list.appendChild(row);
+});
+}
+document.getElementById('libraryModal').classList.remove('hidden');
+}
+
+function closeLibraryModal(){
+document.getElementById('libraryModal').classList.add('hidden');
+}
+
+async function previewFile(materialId,fileId){
+const material=await getMaterial(materialId);
+const file=material?.files.find(f=>f.id===fileId);
+if(!file||!file.blob)return;
+
+closeLibraryModal();
+closePreview();
+
+if(previewURL)URL.revokeObjectURL(previewURL);
+previewURL=URL.createObjectURL(file.blob);
+
+document.getElementById('previewTitle').textContent=file.name;
+const content=document.getElementById('previewContent');
+content.innerHTML='';
+
+if(file.type.startsWith('image/')){
+const img=document.createElement('img');
+img.src=previewURL;
+img.style='width:100%;height:auto;border-radius:12px';
+content.appendChild(img);
+}else if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){
+const frame=document.createElement('iframe');
+frame.className='preview-frame';
+frame.src=previewURL;
+content.appendChild(frame);
+}else{
+const message=document.createElement('p');
+message.textContent='This file type cannot be previewed inside the app. You can open or download it using the button below.';
+content.appendChild(message);
+}
+
+const open=document.createElement('button');
+open.textContent='Open / Download File';
+open.style.marginTop='12px';
+open.onclick=()=>{
+const a=document.createElement('a');
+a.href=previewURL;
+a.download=file.name;
+a.target='_blank';
+a.click();
+};
+content.appendChild(open);
+
+document.getElementById('previewModal').classList.remove('hidden');
+}
+
+function closePreview(){
+document.getElementById('previewModal').classList.add('hidden');
+document.getElementById('previewContent').innerHTML='';
+if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null;}
+}
+
+async function renameMaterial(id){
+const material=await getMaterial(id);
+if(!material)return;
+const name=prompt('Enter the new material name:',material.name);
+if(name===null)return;
+if(!name.trim()){alert('Material name cannot be empty.');return;}
+material.name=name.trim();
+await saveMaterial(material);
+await renderLibrary();
+}
+
+async function deleteMaterial(id){
+if(!confirm('Delete this material and all its attached files?'))return;
+await storeRequest('readwrite',s=>s.delete(id));
+await renderLibrary();
+setStatus('libraryStatus','Material deleted.');
+}
+
+async function deleteAttachedFile(materialId,fileId){
+if(!confirm('Delete this attached file?'))return;
+const material=await getMaterial(materialId);
+if(!material)return;
+material.files=material.files.filter(f=>f.id!==fileId);
+await saveMaterial(material);
+viewUploads(materialId);
+renderLibrary();
+}
+
+openLibraryDB().then(()=>renderLibrary()).catch(error=>{
+console.error(error);
+setStatus('libraryStatus','Device storage could not be opened. Please use an updated Chrome browser.');
+});
 </script>
 
 </body>
