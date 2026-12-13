@@ -1074,6 +1074,20 @@ console.error(error);
 setStatus('libraryStatus','Device storage could not be opened. Please use an updated Chrome browser.');
 });
 </script>
+  
+<script type="module">
+import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
+
+window.loadHandwritingOCR = async function(){
+    if(!window.handwritingOCR){
+        window.handwritingOCR = await pipeline(
+            'image-to-text',
+            'Xenova/trocr-small-handwritten'
+        );
+    }
+    return window.handwritingOCR;
+};
+</script>
 
 </body>
 </html>
