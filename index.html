@@ -315,8 +315,43 @@ h1{font-size:22px}
 </div>
 </section>
 
+
 <!-- NOTES -->
 <section id="notesPage" class="hidden">
+<div class="panel">
+<h1>✍️ Handwritten Notes Converter</h1>
+<p>Convert your handwritten or printed notes into editable text.</p>
+
+<label>Notes language</label>
+<select id="ocrLanguage">
+<option value="eng">English</option>
+<option value="hin">Hindi</option>
+<option value="asm">Assamese</option>
+<option value="ben">Bengali</option>
+</select>
+
+<label>Upload handwritten notes</label>
+<input id="ocrImages" type="file" accept="image/*" multiple>
+
+<div class="notice">
+For better results, upload clear, well-lit images with readable writing.
+</div>
+
+<button id="ocrButton" onclick="extractNotes()">🔍 Extract Text</button>
+
+<p id="ocrStatus" class="notice">Ready. Upload an image to begin.</p>
+
+<label>Converted text (editable)</label>
+<textarea id="ocrResult" placeholder="Your extracted text will appear here..."></textarea>
+
+<div class="row">
+<button class="secondary" onclick="downloadText()">Download Text</button>
+<button class="secondary" onclick="document.getElementById('ocrResult').value=''">Clear Text</button>
+</div>
+
+</div>
+</section>
+  
 <div class="panel">
 <h1>✍️ Handwritten Notes Converter</h1>
 <p>Convert handwritten pages into editable, corrected text.</p>
@@ -406,6 +441,8 @@ h1{font-size:22px}
 <div id="previewContent"></div>
 </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 <script>
 function showAuth(which){
@@ -630,6 +667,71 @@ a.click();
 URL.revokeObjectURL(url);
 }
 
+
+/* FREE OCR PROCESSING */
+
+async function extractNotes(){
+    const input = document.getElementById('ocrImages');
+    const result = document.getElementById('ocrResult');
+    const status = document.getElementById('ocrStatus');
+    const button = document.getElementById('ocrButton');
+
+    const files = [...input.files];
+    const language = document.getElementById('ocrLanguage').value;
+
+    if(!files.length){
+        status.textContent = 'Please upload at least one image.';
+        return;
+    }
+
+    if(!window.Tesseract){
+        status.textContent = 'OCR engine could not load. Check your internet connection and refresh.';
+        return;
+    }
+
+    button.disabled = true;
+    result.value = '';
+
+    let extracted = '';
+
+    try{
+        for(let i = 0; i < files.length; i++){
+            status.textContent =
+                'Reading image ' + (i+1) + ' of ' + files.length + '...';
+
+            const response = await Tesseract.recognize(
+                files[i],
+                language,
+                {
+                    logger: message => {
+                        if(message.status){
+                            status.textContent =
+                                message.status + ' (' +
+                                Math.round((message.progress || 0)*100) +
+                                '%)';
+                        }
+                    }
+                }
+            );
+
+            extracted += response.data.text + '\n\n';
+        }
+
+        result.value = extracted.trim();
+
+        status.textContent = result.value
+            ? 'Text extraction completed! Please review the result.'
+            : 'No readable text found. Try a clearer image.';
+
+    }catch(error){
+        console.error(error);
+        status.textContent =
+            'OCR failed. Please check your internet connection and try again.';
+    }finally{
+        button.disabled = false;
+    }
+}
+  
 /* LIBRARY STORAGE - DEVICE ONLY UNTIL R2 IS CONNECTED */
 const DB_NAME='saiStudyLibrary';
 const DB_VERSION=1;
